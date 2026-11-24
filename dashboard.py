@@ -794,16 +794,16 @@ def mostrar_artistas_por_periodo():
 
 
 # ============================================================
-# TOP 25 POR PERÍODO
+# TOP 40 POR PERÍODO
 # ============================================================
 
 def mostrar_chart_por_periodo():
     """
-    Muestra el Top 25 de canciones para un período.
+    Muestra el Top 40 de canciones para un período.
     """
 
     st.subheader(
-        "📅 Top 25 por período"
+        "📅 Top 40 por período"
     )
 
     periodo_tipo = st.radio(
@@ -814,7 +814,7 @@ def mostrar_chart_por_periodo():
             "Año",
         ],
         horizontal=True,
-        key="top25_periodo_tipo",
+        key="top40_periodo_tipo",
     )
 
     periodos = obtener_periodos(
@@ -834,7 +834,7 @@ def mostrar_chart_por_periodo():
             periodo_tipo,
             value,
         ),
-        key="top25_periodo_selector",
+        key="top40_periodo_selector",
     )
 
     formato = obtener_formato_periodo(
@@ -863,7 +863,7 @@ def mostrar_chart_por_periodo():
             a.artist_name
         ORDER BY
             Reproducciones DESC
-        LIMIT 25
+        LIMIT 40
     """
 
     df = obtener_datos(
@@ -888,7 +888,7 @@ def mostrar_chart_por_periodo():
     )
 
     st.write(
-        f"**Top 25 — "
+        f"**Top 40 — "
         f"{formatear_periodo(periodo_tipo, periodo)}**"
     )
 
@@ -957,16 +957,16 @@ def mostrar_chart_por_periodo():
 
 
 # ============================================================
-# TRAYECTORIA DE UNA CANCIÓN DEL TOP 25
+# TRAYECTORIA DE UNA CANCIÓN DEL TOP 40
 # ============================================================
 
 def mostrar_trayectoria(
-    df_top25,
+    df_top40,
     periodo_tipo,
 ):
     """
     Muestra la evolución histórica de una canción
-    seleccionada del Top 25.
+    seleccionada del Top 40.
     """
 
     st.write(
@@ -974,16 +974,16 @@ def mostrar_trayectoria(
     )
 
     opciones = (
-        df_top25["Cancion"]
+        df_top40["Cancion"]
         + " — "
-        + df_top25["Artista"]
+        + df_top40["Artista"]
     ).tolist()
 
     if not opciones:
         return
 
     seleccion = st.selectbox(
-        "Elige una canción del Top 25:",
+        "Elige una canción del Top 40:",
         opciones,
         key=f"trayectoria_{periodo_tipo}",
     )
@@ -993,12 +993,12 @@ def mostrar_trayectoria(
     )
 
     cancion = (
-        df_top25
+        df_top40
         .iloc[indice]["Cancion"]
     )
 
     artista = (
-        df_top25
+        df_top40
         .iloc[indice]["Artista"]
     )
 
